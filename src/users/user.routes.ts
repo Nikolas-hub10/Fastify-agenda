@@ -1,12 +1,15 @@
 import type { FastifyInstance } from "fastify";
+import { validate } from "../shared/validate.js";
+import { createUserSchema } from "./user.schema.js";
 import { userService } from "./user.service.js";
 
 export async function userRoutes(app: FastifyInstance) {
   app.post("/users", async (request, reply) => {
-    const { name, email } = request.body as { name: string; email: string };
+    const body = validate(createUserSchema, request.body, reply);
+    if (!body) return;
 
     try {
-      const user = await userService.create({ name, email });
+      const user = await userService.create(body);
       return reply.status(201).send(user);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Erro ao criar usuário.";
