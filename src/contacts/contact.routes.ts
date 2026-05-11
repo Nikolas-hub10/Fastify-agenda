@@ -51,4 +51,16 @@ export async function contactRoutes(app: FastifyInstance) {
       return reply.status(400).send({ error: message });
     }
   });
+
+  app.delete("/contacts/:id", async (request, reply) => {
+    const { id } = request.params as { id: string };
+
+    try {
+      await contactService.remove(id, request.authenticatedUser.id);
+      return reply.status(204).send();
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Erro ao excluir contato.";
+      return reply.status(400).send({ error: message });
+    }
+  });
 }

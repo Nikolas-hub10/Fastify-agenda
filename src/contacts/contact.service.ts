@@ -30,4 +30,18 @@ export const contactService = {
 
     return contactRepository.update(contactId, input);
   },
+
+  async remove(contactId: string, userId: string) {
+    const contact = await contactRepository.findById(contactId);
+
+    if (!contact) {
+      throw new Error("Contato não encontrado.");
+    }
+
+    if (contact.userId !== userId) {
+      throw new Error("Sem permissão para excluir este contato.");
+    }
+
+    await contactRepository.delete(contactId);
+  },
 };

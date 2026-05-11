@@ -20,4 +20,8 @@ export const contactRepository = {
   async update(id: string, input: UpdateContactInput): Promise<Contact> {
     return db.contact.update({ where: { id }, data: input });
   },
+
+  async delete(id: string): Promise<void> {
+    await db.contact.delete({ where: { id } });
+  },
 };
